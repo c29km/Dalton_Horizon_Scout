@@ -346,3 +346,43 @@ textarea.anvil-text-area:disabled,
 .anvil-notification-message {
   font-size: inherit;
 }
+
+.cycle-input {
+  display: grid;
+  gap: 6px;
+}
+
+.cycle-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cycle-input-row input.anvil-text-box {
+  width: 104px;
+  flex: 0 0 104px;
+}
+
+.cycle-input-button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--blank-border);
+  border-radius: 6px;
+  background: var(--blank-primary);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cycle-input-button:hover,
+.cycle-input-button:focus-visible {
+  background: var(--blank-primary-dark);
+  color: white;
+}
+
+.cycle-input-button:focus-visible {
+  outline: 2px solid var(--blank-primary);
+  outline-offset: 2px;
+}

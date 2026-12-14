@@ -1,0 +1,14 @@
+---
+custom_component: true
+properties:
+- name: question
+  type: string
+---
+<div class="cycle-input">
+  <anvil-component type="Label" name="question_label" prop:text="Cycle value"></anvil-component>
+  <div class="cycle-input-row">
+    <anvil-component type="TextBox" name="value_box" prop:type="number" prop:placeholder="Enter a number"></anvil-component>
+    <button type="button" class="cycle-input-button" anvil:on-dom:pointerdown="self.keep_textbox_focus" anvil:on-dom:click="self.input_cycle">Input cycle</button>
+  </div>
+  <anvil-component type="Label" name="status_label" prop:text=""></anvil-component>
+</div>
