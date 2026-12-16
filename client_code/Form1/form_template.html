@@ -2,10 +2,27 @@
   <anvil-block slot="actions"></anvil-block>
   <anvil-block slot="content">
     <anvil-component type="ColumnPanel" name="column_panel_1" prop:role="card">
-      <anvil-component type="Minimal_Theme_1.Components.CycleInput" name="cycle_input_1" prop:question="Cycle value"></anvil-component>
+      <anvil-component type="Label" name="team_num" prop:text="Team Number" container:grid_position="RNMALV,FXNKKL"></anvil-component>
+      <anvil-component type="TextBox" name="team_num1" container:grid_position="WQXDEH,WGFPEX"></anvil-component>
+      <anvil-component type="Label" name="team_name" prop:text="Team Name" container:grid_position="KPSTYW,WDPOYQ"></anvil-component>
+      <anvil-component type="TextBox" name="team_name1" container:grid_position="SRGVIB,EONVWT"></anvil-component>
+      <anvil-component type="Label" name="dimensions" prop:text="Robot Dimensions - L x W x H" container:grid_position="XWAQUF,IELRZN"></anvil-component>
+      <anvil-component type="TextBox" name="dimensions1" container:grid_position="UIEICL,GEPJSA"></anvil-component>
+      <anvil-component type="Label" name="dimensions_2" prop:text="Drivetrain" container:grid_position="QXLUST,XMZZOY"></anvil-component>
+      <anvil-component type="DropDown" name="drivetrain_opts" prop:items="[]" prop:enabled="true" container:grid_position="ZHLZDY,EMWMTC"></anvil-component>
+      <anvil-component type="Label" name="pref_start" prop:text="Preferred Starting Position" container:grid_position="NVNUXW,ZJEEAS"></anvil-component>
+      <anvil-component type="CheckBox" name="Lf" prop:text="Far Left" prop:checked="false" container:grid_position="DOHANA,IHCUYD"></anvil-component>
+      <anvil-component type="CheckBox" name="Rf" prop:text="Far Right" prop:checked="false" container:grid_position="FQUIUF,UWAXHD"></anvil-component>
+      <anvil-component type="CheckBox" name="Cf" prop:text="Far Center" prop:checked="false" container:grid_position="GBOUYR,UOTACL"></anvil-component>
+      <anvil-component type="CheckBox" name="Lc" prop:text="Close Left" prop:checked="false" container:grid_position="KSNKIY,GIFOJP"></anvil-component>
+      <anvil-component type="CheckBox" name="Rc" prop:text="Close Right" prop:checked="false" container:grid_position="WSJIEE,FXDBNC"></anvil-component>
+      <anvil-component type="CheckBox" name="Cc" prop:text="Close Center" prop:checked="false" container:grid_position="TXHJPZ,TZECTW"></anvil-component>
+      <anvil-component type="Label" name="auto_score" prop:text="Score in Auto" container:grid_position="AYOBFO,UUCAJF"></anvil-component>
+      <anvil-component type="TextBox" name="auto_score1" container:grid_position="HEPLVP,ZDGUTS"></anvil-component>
+      <anvil-component type="Label" name="auto_funcs" prop:text="What they do in Auto" container:grid_position="TFQDKN,PXKWPJ"></anvil-component>
     </anvil-component>
   </anvil-block>
   <anvil-block slot="title">
-    <anvil-component type="Label" name="label_1" prop:role="h1" prop:text="Scouting Form"></anvil-component>
+    <anvil-component type="Label" name="pit_form" prop:role="h1" prop:text="Pit Scouting"></anvil-component>
   </anvil-block>
 </anvil-form>
