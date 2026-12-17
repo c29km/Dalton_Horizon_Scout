@@ -1,88 +1,60 @@
-# About This [Anvil](https://anvil.works/?utm_source=github:app_README) App
+# Horizon Scout
 
-### Build web apps with nothing but Python.
+An FRC scouting app built with [Anvil](https://anvil.works) (web apps in pure Python) by Dalton students.
 
-The app in this repository is built with [Anvil](https://anvil.works?utm_source=github:app_README), the framework for building web apps with nothing but Python. You can clone this app into your own Anvil account to use and modify.
+> **Make this README yours.** Replace this line with what Horizon Scout is, who it's for, and a screenshot once you have one.
 
-Below, you will find:
-- [How to open this app](#opening-this-app-in-anvil-and-getting-it-online) in Anvil and deploy it online
-- Information [about Anvil](#about-anvil)
-- And links to some handy [documentation and tutorials](#tutorials-and-documentation)
+## Getting started (first day)
 
-## Opening this app in Anvil and getting it online
+1. **Open the app in Anvil.** If it's not in your account yet: Anvil editor → *Clone from GitHub* → this repo's URL.
+2. **Add the API key.** Get a free *Read API Key* at <https://www.thebluealliance.com/account>. In Anvil, open **App Secrets** and add a secret named `tba_api_key` containing that key. (Only one person needs to do this per Anvil app.)
+3. **Run it.** Click **Run**, type an event key like `2026nyny` on the Home page, and click **Load event**. You should see "Loaded … N teams, M matches". Open the **Data Tables** panel to see the rows it made.
+4. **Read [TEAM.md](TEAM.md) and [CONTRIBUTING.md](CONTRIBUTING.md)** before your first change.
 
-### Cloning the app
+## How the app is put together
 
-Go to the [Anvil Editor](https://anvil.works/build?utm_source=github:app_README) (you might need to sign up for a free account) and click on “Clone from GitHub” (underneath the “Blank App” option):
+```
+Browser (client_code/)                    Server (server_code/)                 Internet
+─────────────────────                     ─────────────────────                 ────────
+Home ──── anvil.server.call ───────────▶  sync.py      ── frc_api.py ───────▶   The Blue Alliance
+Form1 (match scouting) ────────────────▶  scouting.py                           FRC Events API (optional)
+PitScout ──────────────────────────────▶  scouting.py
+Teams ─────────────────────────────────▶  stats.py
+            ▲                                   │
+            └────── plain dicts / lists ◀── Data Tables (events, teams, matches,
+                                               match_scouting, pit_scouting)
+```
 
-<img src="https://anvil.works/docs/version-control/img/git/clone-from-github.png" alt="Clone from GitHub"/>
+- **Forms never talk to the internet or the tables directly.** They call server functions with `anvil.server.call(...)` and get back plain dicts and lists.
+- **Server functions are the contract between teammates.** Their names, inputs and returned dict keys are listed at the top of each server file. Change them only after telling the people who use them.
+- **TBA data is copied into our tables** by `sync_event`, so the app is fast and keeps working on bad venue Wi-Fi. Run it again any time for fresh scores.
 
-Enter the URL of this GitHub repository. If you're not yet logged in, choose "GitHub credentials" as the authentication method and click "Connect to GitHub".
+## Who owns what
 
-<img src="https://anvil.works/docs/version-control/img/git/clone-app-from-git.png" alt="Clone App from Git modal"/>
+| Area | Files | Owner |
+|---|---|---|
+| Data & API | `server_code/frc_api.py`, `server_code/sync.py`, Data Tables | _Data lead_ |
+| Match scouting | `client_code/Form1/`, `client_code/Components/` | _Match Scouting lead_ |
+| Pit scouting & insights | `client_code/PitScout/`, `client_code/Teams/`, `server_code/stats.py` | _Pit & Insights lead_ |
+| Shared (announce changes first) | `anvil.yaml`, `theme/`, `client_code/Layouts/`, `client_code/Home/`, `client_code/state.py`, `server_code/scouting.py` | Everyone |
 
-Finally, click "Clone App".
+Fill in names in [TEAM.md](TEAM.md). "Owner" means you have the final say and do most of the edits. It doesn't mean nobody else may help.
 
-This app will then be in your Anvil account, ready for you to run it or start editing it! **Any changes you make will be automatically pushed back to this repository, if you have permission!** You might want to [make a new branch](https://anvil.works/docs/version-control?utm_source=github:app_README).
+## Data tables
 
-### Running the app yourself:
+| Table | One row per… | Filled by |
+|---|---|---|
+| `events` | event we've loaded | `sync_event` |
+| `teams` | FRC team we've seen | `sync_event` |
+| `matches` | match at a loaded event (teams, scores, time) | `sync_event` |
+| `match_scouting` | one scout watching one robot in one match | match scouting form |
+| `pit_scouting` | one pit visit to one team | pit scouting form |
 
-Find the **Run** button at the top-right of the Anvil editor:
+Scouting rows keep the game-specific answers in a `data` column (a dict), so adding a question never needs a table change. Agree on field names in [docs/SCOUTING_FIELDS.md](docs/SCOUTING_FIELDS.md).
 
-<img src="https://anvil.works/docs/img/run-button-new-ide.png"/>
+## More docs
 
-
-### Publishing the app on your own URL
-
-Now you've cloned the app, you can [deploy it on the internet with two clicks](https://anvil.works/docs/deployment/quickstart?utm_source=github:app_README)! Find the **Publish** button at the top-right of the editor:
-
-<img src="https://anvil.works/docs/deployment/img/environments/publish-button.png"/>
-
-When you click it, you will see the Publish dialog:
-
-<img src="https://anvil.works/docs/deployment/img/quickstart/empty-environments-dialog.png"/>
-
-Click **Publish This App**, and you will see that your app has been deployed at a new, public URL:
-
-<img src="https://anvil.works/docs/deployment/img/quickstart/default-public-environment.png"/>
-
-That's it - **your app is now online**. Click the link and try it!
-
-## About Anvil
-
-If you’re new to Anvil, welcome! Anvil is a platform for building full-stack web apps with nothing but Python. No need to wrestle with JS, HTML, CSS, Python, SQL and all their frameworks – just build it all in Python.
-
-<figure>
-<figcaption><h3>Learn About Anvil In 80 Seconds👇</h3></figcaption>
-<a href="https://www.youtube.com/watch?v=3V-3g1mQ5GY" target="_blank">
-<img
-  src="https://anvil-website-static.s3.eu-west-2.amazonaws.com/anvil-in-80-seconds-YouTube.png"
-  alt="Anvil In 80 Seconds"
-/>
-</a>
-</figure>
-<br><br>
-
-[![Try Anvil Free](https://anvil-website-static.s3.eu-west-2.amazonaws.com/mark-complete.png)](https://anvil.works?utm_source=github:app_README)
-
-To learn more about Anvil, visit [https://anvil.works](https://anvil.works?utm_source=github:app_README).
-
-## Tutorials and documentation
-
-### Tutorials
-
-If you are just starting out with Anvil, why not **[try the 10-minute Feedback Form tutorial](https://anvil.works/learn/tutorials/feedback-form?utm_source=github:app_README)**? It features step-by-step tutorials that will introduce you to the most important parts of Anvil.
-
-Anvil has tutorials on:
-- [Building Dashboards](https://anvil.works/learn/tutorials/data-science#dashboarding?utm_source=github:app_README)
-- [Multi-User Applications](https://anvil.works/learn/tutorials/multi-user-apps?utm_source=github:app_README)
-- [Building Web Apps with an External Database](https://anvil.works/learn/tutorials/external-database?utm_source=github:app_README)
-- [Deploying Machine Learning Models](https://anvil.works/learn/tutorials/deploy-machine-learning-model?utm_source=github:app_README)
-- [Taking Payments with Stripe](https://anvil.works/learn/tutorials/stripe?utm_source=github:app_README)
-- And [much more....](https://anvil.works/learn/tutorials?utm_source=github:app_README)
-
-### Reference Documentation
-
-The Anvil reference documentation provides comprehensive information on how to use Anvil to build web applications. You can find the documentation [here](https://anvil.works/docs/overview?utm_source=github:app_README).
-
-If you want to get to the basics as quickly as possible, each section of this documentation features a [Quick-Start Guide](https://anvil.works/docs/overview/quickstarts?utm_source=github:app_README).
+- [docs/FRC_API.md](docs/FRC_API.md): how to use The Blue Alliance & FRC Events APIs from this app
+- [docs/ROADMAP.md](docs/ROADMAP.md): suggested milestones from now to your first competition
+- [CONTRIBUTING.md](CONTRIBUTING.md): branches, pull requests, and fixing merge conflicts in Anvil
+- [TEAM.md](TEAM.md): how you three work together and settle disagreements
