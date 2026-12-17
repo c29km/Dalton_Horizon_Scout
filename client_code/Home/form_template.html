@@ -1,0 +1,21 @@
+<anvil-form layout="Minimal_Theme_1.Layouts.BaseLayout">
+  <anvil-block slot="actions">
+  </anvil-block>
+  <anvil-block slot="content">
+    <anvil-component type="ColumnPanel" name="event_card" prop:role="card">
+      <anvil-component type="Label" name="event_help" prop:role="lede" prop:text="Load an event from The Blue Alliance. Event keys look like 2026nyny." container:grid_position="DOCAUK,ZMUZFM"></anvil-component>
+      <anvil-component type="TextBox" name="event_key_box" prop:placeholder="Event key, e.g. 2026nyny" container:grid_position="FLTFIJ,VTCUVK"></anvil-component>
+      <anvil-component type="TextBox" name="scout_name_box" prop:placeholder="Your name (saved with your scouting)" container:grid_position="JCIYUI,NQHFXK"></anvil-component>
+      <anvil-component type="Button" name="load_button" prop:text="Load event" container:grid_position="LHMOMF,ZOLXZK"></anvil-component>
+      <anvil-component type="Label" name="status_label" prop:text="" container:grid_position="TDYGYB,KPIQDI"></anvil-component>
+    </anvil-component>
+    <anvil-component type="ColumnPanel" name="nav_card" prop:role="card">
+      <anvil-component type="Button" name="match_scout_button" prop:text="Match scouting" container:grid_position="YNMSCY,FISCCZ"></anvil-component>
+      <anvil-component type="Button" name="pit_scout_button" prop:text="Pit scouting" container:grid_position="UTRXYQ,NCPHGB"></anvil-component>
+      <anvil-component type="Button" name="teams_button" prop:text="Teams & stats" container:grid_position="DJSUYQ,VCRASU"></anvil-component>
+    </anvil-component>
+  </anvil-block>
+  <anvil-block slot="title">
+    <anvil-component type="Label" name="title_label" prop:role="h1" prop:text="Horizon Scout"></anvil-component>
+  </anvil-block>
+</anvil-form>

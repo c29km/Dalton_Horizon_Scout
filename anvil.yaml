@@ -1,4 +1,163 @@
 allow_embedding: false
+db_schema:
+  events:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: key
+      type: string
+    - admin_ui: {width: 200}
+      name: name
+      type: string
+    - admin_ui: {width: 200}
+      name: year
+      type: number
+    - admin_ui: {width: 200}
+      name: event_code
+      type: string
+    - admin_ui: {width: 200}
+      name: city
+      type: string
+    - admin_ui: {width: 200}
+      name: start_date
+      type: date
+    - admin_ui: {width: 200}
+      name: end_date
+      type: date
+    - admin_ui: {width: 200}
+      name: teams
+      target: teams
+      type: link_multiple
+    - admin_ui: {width: 200}
+      name: synced_at
+      type: datetime
+    server: full
+    title: Events
+  teams:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: number
+      type: number
+    - admin_ui: {width: 200}
+      name: nickname
+      type: string
+    - admin_ui: {width: 200}
+      name: name
+      type: string
+    - admin_ui: {width: 200}
+      name: city
+      type: string
+    - admin_ui: {width: 200}
+      name: state_prov
+      type: string
+    - admin_ui: {width: 200}
+      name: country
+      type: string
+    - admin_ui: {width: 200}
+      name: rookie_year
+      type: number
+    server: full
+    title: Teams
+  matches:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: key
+      type: string
+    - admin_ui: {width: 200}
+      name: event
+      target: events
+      type: link_single
+    - admin_ui: {width: 200}
+      name: comp_level
+      type: string
+    - admin_ui: {width: 200}
+      name: set_number
+      type: number
+    - admin_ui: {width: 200}
+      name: match_number
+      type: number
+    - admin_ui: {width: 200}
+      name: red_teams
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: blue_teams
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: red_score
+      type: number
+    - admin_ui: {width: 200}
+      name: blue_score
+      type: number
+    - admin_ui: {width: 200}
+      name: winning_alliance
+      type: string
+    - admin_ui: {width: 200}
+      name: scheduled_time
+      type: datetime
+    server: full
+    title: Matches
+  match_scouting:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: event
+      target: events
+      type: link_single
+    - admin_ui: {width: 200}
+      name: match
+      target: matches
+      type: link_single
+    - admin_ui: {width: 200}
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui: {width: 200}
+      name: alliance
+      type: string
+    - admin_ui: {width: 200}
+      name: scout_name
+      type: string
+    - admin_ui: {width: 200}
+      name: data
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: notes
+      type: string
+    - admin_ui: {width: 200}
+      name: created
+      type: datetime
+    server: full
+    title: Match Scouting
+  pit_scouting:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: event
+      target: events
+      type: link_single
+    - admin_ui: {width: 200}
+      name: team
+      target: teams
+      type: link_single
+    - admin_ui: {width: 200}
+      name: scout_name
+      type: string
+    - admin_ui: {width: 200}
+      name: data
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: notes
+      type: string
+    - admin_ui: {width: 200}
+      name: photo
+      type: media
+    - admin_ui: {width: 200}
+      name: created
+      type: datetime
+    server: full
+    title: Pit Scouting
 name: Minimal Theme 1
 package_name: Minimal_Theme_1
 runtime_options:
@@ -9,4 +168,7 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
-startup: {module: Form1, type: form}
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/secrets.yml
+startup: {module: Home, type: form}
